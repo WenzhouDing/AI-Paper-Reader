@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Paper Reader</title>
+
+  <!-- PDF.js: renders the PDF and lets you select text on it -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📄 AI Paper Reader</div>
+    <div class="hint">Drop PDFs into the <code>papers/</code> folder · powered by Claude</div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: list of papers -->
+    <aside class="files" id="file-list">
+      <div class="files-title">Papers</div>
+      <ul id="paper-items"><li class="empty">Loading…</li></ul>
+    </aside>
+
+    <!-- CENTER: the PDF -->
+    <section class="viewer">
+      <div id="pdf-pages" class="pdf-pages">
+        <div class="placeholder">← Pick a paper to start reading.</div>
+      </div>
+    </section>
+
+    <!-- RIGHT: chat with Claude -->
+    <aside class="chat">
+      <div class="chat-actions">
+        <button class="qa" data-q="Give me a concise summary of this paper: the question it addresses, what they did, and the main findings.">Summarize</button>
+        <button class="qa" data-q="What are the key results and findings? Include the most important numbers and what they mean.">Key results</button>
+        <button class="qa" data-q="Explain the methods and study design in plain language. What did they actually do?">Methods</button>
+        <button class="qa" data-q="What are the limitations, caveats, or potential biases of this study?">Limitations</button>
+        <button class="qa" data-q="Explain the background and prerequisite concepts I need to understand this paper. Use general knowledge where helpful, and clearly separate background from what the paper itself says.">Background</button>
+        <!-- 👇 This button is YOUR first vibe-coding exercise. See VIBE_CODING.md -->
+        <button class="qa todo" id="export-btn" title="Not built yet — your exercise!">⬇ Export notes</button>
+      </div>
+
+      <div id="selection-chip" class="selection-chip hidden">
+        <span class="chip-label">Selected:</span>
+        <span class="chip-text" id="selection-text"></span>
+        <button class="chip-clear" id="clear-selection" title="Clear selection">✕</button>
+      </div>
+
+      <div id="messages" class="messages">
+        <div class="welcome">
+          Ask anything about the paper you're reading. Tip: <b>highlight text on
+          the PDF</b> and it'll be sent along with your question.
+        </div>
+      </div>
+
+      <form id="chat-form" class="composer">
+        <textarea id="chat-input" rows="2"
+                  placeholder="Ask about this paper…"></textarea>
+        <button type="submit" id="send-btn">Send</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Libraries from CDNs (no install needed) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.9/dist/purify.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

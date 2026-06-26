@@ -1,0 +1,5 @@
+# Only needed if you run with plain pip instead of uv (see README.md).
+fastapi
+uvicorn
+anthropic
+python-dotenv

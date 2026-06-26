@@ -1,0 +1,15 @@
+# Your secret API key — never commit this
+.env
+
+# Papers — don't commit PDFs you add; they may be private or copyrighted.
+# The bundled open-access demo paper is kept so the demo works on a fresh clone.
+papers/*
+!papers/neurofibromatosis-type1-review.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# macOS
+.DS_Store

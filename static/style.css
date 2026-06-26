@@ -1,0 +1,193 @@
+/* ===========================================================================
+   AI Paper Reader — styles.
+   Colours and sizes live in the :root block below so they're easy to tweak.
+   =========================================================================== */
+
+:root {
+  --bg: #f4f2ee;          /* page background (warm off-white) */
+  --panel: #ffffff;       /* cards / panels */
+  --ink: #1f2421;         /* main text */
+  --muted: #6b7280;       /* secondary text */
+  --line: #e3e0d8;        /* borders */
+  --accent: #2f6f6a;      /* teal accent */
+  --accent-soft: #e6f0ef; /* light teal for highlights */
+  --user-bubble: #2f6f6a;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+}
+
+/* ---- Top bar ---- */
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 700; font-size: 17px; }
+.hint { color: var(--muted); font-size: 13px; }
+.hint code { background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+
+/* ---- Three-column layout ---- */
+.layout {
+  display: grid;
+  grid-template-columns: 230px 1fr 400px;
+  height: calc(100vh - 49px);
+}
+
+/* ---- Left: file list ---- */
+.files {
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+  padding: 12px;
+}
+.files-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  margin: 4px 6px 10px;
+}
+#paper-items { list-style: none; margin: 0; padding: 0; }
+#paper-items li {
+  padding: 9px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 2px;
+  word-break: break-word;
+}
+#paper-items li:hover { background: var(--bg); }
+#paper-items li.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+#paper-items li.empty { color: var(--muted); cursor: default; }
+
+/* ---- Center: PDF viewer ---- */
+.viewer { overflow-y: auto; padding: 24px; }
+.pdf-pages { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.placeholder { color: var(--muted); margin-top: 80px; font-size: 15px; }
+
+/* Each rendered page: canvas with a selectable text layer on top */
+.page {
+  position: relative;
+  box-shadow: 0 2px 12px rgba(0,0,0,.12);
+  background: #fff;
+}
+.page canvas { display: block; }
+.page .textLayer { position: absolute; inset: 0; }
+
+/* ---- Right: chat panel ---- */
+.chat {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+}
+.chat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.qa {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.qa:hover { border-color: var(--accent); color: var(--accent); }
+.qa.todo { border-style: dashed; color: var(--muted); }
+
+/* Selected-text chip */
+.selection-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 12px 0;
+  padding: 7px 10px;
+  background: var(--accent-soft);
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+.chip-label { color: var(--accent); font-weight: 600; }
+.chip-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+.chip-clear { border: none; background: transparent; cursor: pointer; color: var(--accent); font-size: 13px; }
+.hidden { display: none; }
+
+/* Messages */
+.messages { flex: 1; overflow-y: auto; padding: 16px 12px; display: flex; flex-direction: column; gap: 14px; }
+.welcome { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.msg { font-size: 14px; line-height: 1.55; max-width: 100%; }
+.msg.user {
+  align-self: flex-end;
+  background: var(--user-bubble);
+  color: #fff;
+  padding: 9px 13px;
+  border-radius: 14px 14px 4px 14px;
+  max-width: 85%;
+  white-space: pre-wrap;
+}
+.msg.assistant { align-self: flex-start; color: var(--ink); }
+.msg.assistant p:first-child { margin-top: 0; }
+.msg.assistant p:last-child { margin-bottom: 0; }
+.msg.assistant pre {
+  background: var(--bg);
+  padding: 10px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+.msg.assistant code { background: var(--bg); padding: 1px 4px; border-radius: 4px; font-size: 13px; }
+.msg.assistant table { border-collapse: collapse; }
+.msg.assistant th, .msg.assistant td { border: 1px solid var(--line); padding: 4px 8px; font-size: 13px; }
+.thinking { color: var(--muted); font-size: 13px; font-style: italic; }
+
+/* Composer */
+.composer { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+#chat-input {
+  flex: 1;
+  resize: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-family: inherit;
+  font-size: 14px;
+}
+#chat-input:focus { outline: none; border-color: var(--accent); }
+#send-btn {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 10px;
+  padding: 0 18px;
+  font-size: 14px;
+  cursor: pointer;
+}
+#send-btn:disabled { opacity: .5; cursor: default; }
+
+/* On a narrow window, stack the three panels so nothing gets crushed. */
+@media (max-width: 880px) {
+  .layout { grid-template-columns: 1fr; grid-template-rows: auto 70vh auto; height: auto; }
+  .files { border-right: none; border-bottom: 1px solid var(--line); max-height: 160px; }
+  .chat { border-left: none; border-top: 1px solid var(--line); }
+}
